@@ -69,7 +69,7 @@ import socket
 from mcp.server.fastmcp import FastMCP
 
 HOST = "127.0.0.1"
-PORT = 9876
+PORT = __BLENDER_PORT__
 MAX_RESPONSE_BYTES = 30 * 1024 * 1024
 
 mcp = FastMCP("Blender Desktop")
@@ -139,6 +139,7 @@ def blender_execute_python(code: str) -> str:
 if __name__ == "__main__":
     mcp.run(transport="stdio")
 '@
+$AdapterCode = $AdapterCode.Replace("__BLENDER_PORT__", [string]$BlenderPort)
 Set-Content -Path $Adapter -Value $AdapterCode -Encoding UTF8
 Write-OK "Adapter generated"
 
@@ -188,7 +189,7 @@ if ($ConfigText -match '(?m)^\[mcp_servers\.blender\]\s*$') {
     $ConfigText = $ConfigText.TrimEnd() + "`r`n`r`n" + $BlenderSection + "`r`n"
     Write-OK "Blender MCP entry added"
 }
-$Utf8NoBom = New-Object System.Text.UTF8Encoding($false)
+$Utf8NoBom = New-Object System.Text.UTF8Encoding -ArgumentList $false
 [System.IO.File]::WriteAllText($Config, $ConfigText, $Utf8NoBom)
 
 # 7. Validate TOML and verify referenced paths.
