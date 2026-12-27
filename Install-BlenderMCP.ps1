@@ -224,7 +224,7 @@ Write-Step "Checking ChatGPT Desktop MCP registration"
 $CodexExe = $null
 $Roots = @(
     (Join-Path $env:LOCALAPPDATA "Packages"),
-    $env:ProgramFilesWindowsApps
+    (Join-Path $env:ProgramFiles "WindowsApps")
 ) | Where-Object { $_ -and (Test-Path $_) }
 
 foreach ($RootPath in $Roots) {
