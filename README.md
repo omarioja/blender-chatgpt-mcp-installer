@@ -26,7 +26,7 @@ The installer creates a virtual environment, installs the MCP Python SDK, genera
 - ChatGPT Desktop with Codex MCP configuration support.
 - The Blender MCP extension enabled and its bridge started when using the tools.
 
-The installer currently assumes the Blender MCP extension uses the default TCP port **9876**. You can change the port passed to the installer, but the adapter's port constant must match.
+The default bridge port is **9876**. Use the `-BlenderPort` parameter to generate the adapter and diagnostic check with another port, provided the Blender MCP extension is configured to listen on that same port.
 
 ## Quick install
 
@@ -74,7 +74,7 @@ The installer supports optional parameters:
 .\Install-BlenderMCP.ps1 -BlenderPort 9876
 ```
 
-**Port note:** `-BlenderPort` changes the diagnostic port check only. If you use a non-default bridge port, update the `PORT` constant in the generated adapter to the same value before connecting.
+**Port note:** `-BlenderPort` sets the port in the generated adapter and the diagnostic check. The Blender MCP extension must also be configured to listen on that port.
 
 ## Tools provided
 
