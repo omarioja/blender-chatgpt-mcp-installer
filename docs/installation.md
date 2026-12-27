@@ -11,7 +11,7 @@ This guide covers the full setup for Windows users.
 
 ## 2. Enable and start the Blender bridge
 
-Open Blender and locate the MCP extension's preferences or panel. Enable the extension and start its MCP Bridge Server. The default bridge endpoint for this adapter is `127.0.0.1:9876`.
+Open Blender and locate the MCP extension's preferences or panel. Enable the extension and start its MCP Bridge Server. The default bridge endpoint for this adapter is `127.0.0.1:9876`. The installer accepts `-BlenderPort` to configure a different port in the adapter; configure the Blender MCP extension to use the same port.
 
 Keep Blender open while ChatGPT uses the tools.
 
